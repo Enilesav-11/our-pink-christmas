@@ -67,7 +67,7 @@ export function Hero({ onOpenPhoto }: HeroProps) {
               className="inline-flex items-center gap-2 rounded-full border border-[#EAB8CD] bg-white/92 px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#7D2148] uppercase shadow-2xs transition hover:border-[#DF6996] hover:bg-[#FDEFF4]"
             >
               <Camera className="h-3.5 w-3.5 text-[#B53668]" />
-              Our Photo Archive
+              Swipe Our Photos
             </a>
           </div>
 

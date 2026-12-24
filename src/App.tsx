@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AmbientSnowPetals } from './components/AmbientSnowPetals';
+import { useCallback, useEffect, useState } from 'react';
+import { AmbientSnowPetals, type PetalBurstEvent } from './components/AmbientSnowPetals';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { LoveLetter } from './components/LoveLetter';
@@ -14,7 +14,7 @@ const FAVORITES_KEY = 'our-pink-christmas-favorites-v1';
 
 export default function App() {
   const [snowEnabled, setSnowEnabled] = useState(true);
-  const [burstTrigger, setBurstTrigger] = useState(0);
+  const [burstEvent, setBurstEvent] = useState<PetalBurstEvent | null>(null);
   const [activePhoto, setActivePhoto] = useState<MemoryPhoto | null>(null);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
@@ -39,14 +39,27 @@ export default function App() {
     );
   };
 
-  const handleShowerPetals = () => {
+  const handleShowerPetals = useCallback(() => {
     if (!snowEnabled) setSnowEnabled(true);
-    setBurstTrigger((n) => n + 1);
-  };
+    setBurstEvent({ id: Date.now() + Math.random(), count: 36 });
+  }, [snowEnabled]);
+
+  const handleSwipePetals = useCallback(
+    (direction: -1 | 1, origin?: { x: number; y: number }) => {
+      setBurstEvent({
+        id: Date.now() + Math.random(),
+        x: origin?.x,
+        y: origin?.y,
+        direction: direction === 1 ? -1 : 1,
+        count: 22,
+      });
+    },
+    [],
+  );
 
   return (
     <div className="paper-grain relative min-h-screen">
-      <AmbientSnowPetals enabled={snowEnabled} burstTrigger={burstTrigger} />
+      <AmbientSnowPetals enabled={snowEnabled} burstEvent={burstEvent} />
 
       <Navbar
         snowEnabled={snowEnabled}
@@ -63,6 +76,7 @@ export default function App() {
           favorites={favorites}
           onToggleFavorite={handleToggleFavorite}
           onOpenPhoto={setActivePhoto}
+          onSwipePetals={handleSwipePetals}
         />
       </main>
 

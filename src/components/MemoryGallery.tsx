@@ -1,22 +1,27 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Camera, ExternalLink, Heart, LayoutGrid, Sparkles } from 'lucide-react';
+import { Camera, ExternalLink, Heart, Layers, LayoutGrid, Sparkles } from 'lucide-react';
 import { DRIVE_ALBUMS, MEMORIES, type AlbumSource, type MemoryPhoto } from '../data/memories';
+import { SwipeSlideshow } from './SwipeSlideshow';
 
 interface MemoryGalleryProps {
   favorites: string[];
   onToggleFavorite: (id: string) => void;
   onOpenPhoto: (photo: MemoryPhoto) => void;
+  onSwipePetals: (direction: -1 | 1, origin?: { x: number; y: number }) => void;
 }
 
 type FilterKey = 'all' | AlbumSource | 'favorites';
+type ViewMode = 'slideshow' | 'grid';
 
 export function MemoryGallery({
   favorites,
   onToggleFavorite,
   onOpenPhoto,
+  onSwipePetals,
 }: MemoryGalleryProps) {
   const [filter, setFilter] = useState<FilterKey>('all');
+  const [viewMode, setViewMode] = useState<ViewMode>('slideshow');
   const [polaroidMode, setPolaroidMode] = useState(true);
 
   const counts = useMemo(() => {
@@ -44,7 +49,7 @@ export function MemoryGallery({
   ];
 
   return (
-    <section id="memories" className="relative py-24 sm:py-32">
+    <section id="memories" className="relative overflow-x-clip py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -60,14 +65,14 @@ export function MemoryGallery({
             Our Cherished Photo Archive
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#7B465C] sm:text-base">
-            Curated frames from both of our Google Drive folders—from candid phone snapshots to
-            nostalgic Sony Cybershot nights. Tap any photo to open it full-screen, or heart your
-            favorites.
+            Curated frames from both of our Google Drive folders—swipe through them like keepsake
+            prints in a rose-petal breeze, or switch to the full gallery wall anytime.
           </p>
         </motion.div>
 
         {/* Controls Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 lg:flex-row">
+          {/* Album Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {tabs.map((tab) => {
               const active = filter === tab.key;
@@ -78,13 +83,15 @@ export function MemoryGallery({
                   onClick={() => setFilter(tab.key)}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition cursor-pointer ${
                     active
-                      ? 'bg-[#C54879] text-white shadow-[0_8px_22px_rgba(197,72,121,0.28)]'
-                      : 'border border-[#F1C9DA] bg-white/85 text-[#7A3854] hover:border-[#DF6996] hover:bg-[#FDEFF4]'
+                      ? 'bg-[#B53668] text-white shadow-[0_8px_22px_rgba(181,54,104,0.28)]'
+                      : 'border border-[#F1C9DA] bg-white/88 text-[#7A3854] hover:border-[#DF6996] hover:bg-[#FDEFF4]'
                   }`}
                 >
                   {tab.key === 'favorites' && (
                     <Heart
-                      className={`h-3.5 w-3.5 ${active ? 'fill-white' : 'fill-[#DF6996]/30 text-[#DF6996]'}`}
+                      className={`h-3.5 w-3.5 ${
+                        active ? 'fill-white' : 'fill-[#DF6996]/30 text-[#DF6996]'
+                      }`}
                     />
                   )}
                   <span>{tab.label}</span>
@@ -100,26 +107,55 @@ export function MemoryGallery({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setPolaroidMode((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#F1C9DA] bg-white/85 px-4 py-2 text-xs font-medium text-[#7A3854] transition hover:border-[#DF6996] hover:bg-[#FDEFF4] cursor-pointer"
-          >
-            {polaroidMode ? (
-              <>
-                <LayoutGrid className="h-3.5 w-3.5 text-[#C54879]" />
-                Polaroid Prints: On
-              </>
-            ) : (
-              <>
+          {/* View Mode Segmented Switcher (Swipe Slideshow vs Gallery Wall) */}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <div
+              role="group"
+              aria-label="Gallery view mode"
+              className="inline-flex items-center rounded-full border border-[#F1C9DA] bg-white/90 p-1 shadow-2xs"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode('slideshow')}
+                aria-pressed={viewMode === 'slideshow'}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  viewMode === 'slideshow'
+                    ? 'bg-[#C54879] text-white shadow-xs'
+                    : 'text-[#7A3854] hover:text-[#B53668]'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                Swipe Slideshow
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  viewMode === 'grid'
+                    ? 'bg-[#C54879] text-white shadow-xs'
+                    : 'text-[#7A3854] hover:text-[#B53668]'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                Gallery Wall
+              </button>
+            </div>
+
+            {viewMode === 'grid' && (
+              <button
+                type="button"
+                onClick={() => setPolaroidMode((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#F1C9DA] bg-white/88 px-3.5 py-2 text-xs font-medium text-[#7A3854] transition hover:border-[#DF6996] hover:bg-[#FDEFF4] cursor-pointer"
+              >
                 <Camera className="h-3.5 w-3.5 text-[#C54879]" />
-                Minimal Frame Mode
-              </>
+                {polaroidMode ? 'Polaroids: On' : 'Minimal Frames'}
+              </button>
             )}
-          </button>
+          </div>
         </div>
 
-        {/* Masonry Gallery */}
+        {/* Empty Favorites State */}
         {filtered.length === 0 ? (
           <div className="mt-12 rounded-3xl border border-[#F2CEDD] bg-white/80 p-12 text-center">
             <Heart className="mx-auto h-8 w-8 text-[#E18CB0]" />
@@ -137,6 +173,14 @@ export function MemoryGallery({
               Show All Memories
             </button>
           </div>
+        ) : viewMode === 'slideshow' ? (
+          <SwipeSlideshow
+            photos={filtered}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+            onOpenPhoto={onOpenPhoto}
+            onSwipePetals={onSwipePetals}
+          />
         ) : (
           <div className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
             {filtered.map((photo) => {
@@ -232,7 +276,9 @@ export function MemoryGallery({
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#EAB8CD] bg-[#FFF7FA] px-5 py-2.5 text-xs font-semibold text-[#8E2A54] transition hover:border-[#DF6996] hover:bg-[#FCE5EE]"
             >
-              <span>Open “{DRIVE_ALBUMS.picsNato.label}” ({DRIVE_ALBUMS.picsNato.totalFiles})</span>
+              <span>
+                Open “{DRIVE_ALBUMS.picsNato.label}” ({DRIVE_ALBUMS.picsNato.totalFiles})
+              </span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a

@@ -66,7 +66,7 @@ const CHAPTERS: Chapter[] = [
 
 export function ThroughTheYears({ onOpenPhoto }: ThroughTheYearsProps) {
   return (
-    <section id="years" className="relative py-24 sm:py-32">
+    <section id="years" className="relative overflow-x-clip py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

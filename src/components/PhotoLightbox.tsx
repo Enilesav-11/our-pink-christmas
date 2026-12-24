@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Heart, X } from 'lucide-react';
 import { MEMORIES, type MemoryPhoto } from '../data/memories';
 
@@ -20,6 +20,18 @@ export function PhotoLightbox({
 }: PhotoLightboxProps) {
   const currentIndex = photo ? MEMORIES.findIndex((m) => m.id === photo.id) : -1;
 
+  const goNext = () => {
+    if (currentIndex >= 0) {
+      onSelect(MEMORIES[(currentIndex + 1) % MEMORIES.length]);
+    }
+  };
+
+  const goPrev = () => {
+    if (currentIndex >= 0) {
+      onSelect(MEMORIES[(currentIndex - 1 + MEMORIES.length) % MEMORIES.length]);
+    }
+  };
+
   useEffect(() => {
     if (!photo) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -35,10 +47,21 @@ export function PhotoLightbox({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [photo, currentIndex, onClose, onSelect]);
 
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x < -65 || info.velocity.x < -350) {
+      goNext();
+    } else if (info.offset.x > 65 || info.velocity.x > 350) {
+      goPrev();
+    }
+  };
+
   return (
     <AnimatePresence>
       {photo && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo viewer: ${photo.moment}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -91,20 +114,26 @@ export function PhotoLightbox({
               </div>
             </div>
 
-            {/* Image viewport */}
+            {/* Swipeable Image viewport */}
             <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#2A101B] p-3 sm:p-6">
-              <img
+              <motion.img
+                key={photo.src}
                 src={photo.src}
                 alt={photo.caption}
-                className="max-h-[66vh] w-auto max-w-full rounded-xl object-contain shadow-xl"
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragSnapToOrigin
+                dragElastic={0.55}
+                onDragEnd={handleDragEnd}
+                whileTap={{ cursor: 'grabbing' }}
+                draggable={false}
+                className="max-h-[66vh] w-auto max-w-full cursor-grab rounded-xl object-contain shadow-xl select-none"
               />
 
               <button
                 type="button"
                 aria-label="Previous photo"
-                onClick={() =>
-                  onSelect(MEMORIES[(currentIndex - 1 + MEMORIES.length) % MEMORIES.length])
-                }
+                onClick={goPrev}
                 className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/88 text-[#4A172C] shadow-lg transition hover:scale-105 hover:bg-white cursor-pointer sm:left-5"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -113,7 +142,7 @@ export function PhotoLightbox({
               <button
                 type="button"
                 aria-label="Next photo"
-                onClick={() => onSelect(MEMORIES[(currentIndex + 1) % MEMORIES.length])}
+                onClick={goNext}
                 className="absolute right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/88 text-[#4A172C] shadow-lg transition hover:scale-105 hover:bg-white cursor-pointer sm:right-5"
               >
                 <ChevronRight className="h-5 w-5" />
