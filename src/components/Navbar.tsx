@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Heart, Snowflake, Sparkles } from 'lucide-react';
+import { Gift, Heart, Snowflake, Sparkles } from 'lucide-react';
 
 interface NavbarProps {
   snowEnabled: boolean;
   onToggleSnow: () => void;
   onShowerPetals: () => void;
+  onReplayGift: () => void;
 }
 
 function getHolidayStatus(): { label: string; detail: string } {
@@ -38,7 +39,12 @@ function getHolidayStatus(): { label: string; detail: string } {
   };
 }
 
-export function Navbar({ snowEnabled, onToggleSnow, onShowerPetals }: NavbarProps) {
+export function Navbar({
+  snowEnabled,
+  onToggleSnow,
+  onShowerPetals,
+  onReplayGift,
+}: NavbarProps) {
   const [status, setStatus] = useState(getHolidayStatus);
   const [scrolled, setScrolled] = useState(false);
 
@@ -75,7 +81,7 @@ export function Navbar({ snowEnabled, onToggleSnow, onShowerPetals }: NavbarProp
             Love Letter
           </a>
           <a href="#years" className="whitespace-nowrap transition-colors hover:text-[#C54879]">
-            Our Year
+            Our Story
           </a>
           <a href="#flowers" className="whitespace-nowrap transition-colors hover:text-[#C54879]">
             Flower Garden
@@ -92,6 +98,16 @@ export function Navbar({ snowEnabled, onToggleSnow, onShowerPetals }: NavbarProp
             <span className="text-[#C89B54]">·</span>
             <span className="tabular-nums text-[#7B465C]">{status.detail}</span>
           </div>
+
+          <button
+            type="button"
+            onClick={onReplayGift}
+            title="Replay opening your Christmas present"
+            aria-label="Replay opening your Christmas present"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F1CAD9] bg-white/90 text-[#9E2F5B] shadow-2xs transition hover:border-[#DF6996] hover:bg-[#FDEFF4] cursor-pointer"
+          >
+            <Gift className="h-3.5 w-3.5" />
+          </button>
 
           <button
             type="button"

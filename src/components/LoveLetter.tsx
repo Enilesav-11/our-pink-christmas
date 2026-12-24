@@ -19,7 +19,7 @@ export function LoveLetter() {
             My Christmas Gift Across the Miles
           </p>
           <h2 className="font-serif-editorial mt-3 text-4xl font-medium tracking-tight text-[#4A172C] sm:text-5xl">
-            A Christmas Letter Because I Miss You
+            From Last December to Forever
           </h2>
           <div className="mx-auto mt-5 flex items-center justify-center gap-3">
             <span className="h-px w-12 bg-[#E9B5C9]" />
@@ -56,44 +56,43 @@ export function LoveLetter() {
                 My Dearest Love,
               </span>
               <span className="rounded-full border border-[#F3D2DF] bg-[#FFF4F8] px-3.5 py-1 text-[11px] font-medium tracking-[0.16em] text-[#8E395B] uppercase">
-                1 Year Together · Official Nov 17
+                Met Last Dec · Official Nov 17
               </span>
             </div>
 
             <div className="font-serif-editorial mt-8 space-y-6 text-xl leading-relaxed text-[#4E2034] sm:text-[1.35rem] sm:leading-[1.85]">
               <p>
                 Merry Christmas Eve, and Merry Christmas, my love. Since we are far apart right now
-                and I cannot hold your hand or hand you a wrapped box under the lights tonight, I
-                made this little pink corner of the world as{' '}
-                <em className="font-semibold text-[#A83262]">my Christmas gift to you</em>—a place
-                filled with our memories, flowers that never wilt, and everything my heart wishes I
-                could whisper to you in person.
+                and I cannot hold your hand under the December lights tonight, I wanted this pink
+                garden of memories and flowers to be{' '}
+                <em className="font-semibold text-[#A83262]">my Christmas gift to you</em>.
               </p>
 
               <p>
-                We have already been together for a whole year, and somehow every single month with
-                you has only made me fall for you harder. Thank you for a year of warm laughter,
-                late-night talks, beach sunsets, matching little bracelets, and quiet moments that
-                turned ordinary days into my favorite memories. After everything this year has
-                brought us, one truth has never changed for even a second: I still want you—fully,
-                deeply, and without hesitation.
+                I still remember last December at that church event as clearly as if it were
+                yesterday. The very first moment I saw you, I was completely entranced—you were
+                the most beautiful girl I had ever seen. All I could think about was wanting to
+                talk to you and get to know you. And to my surprise, you actually talked to me.
+                Chats slowly turned into calls, calls turned into meeting up, and those late-night
+                walks and talks made me fall even harder for you.
               </p>
 
               <p>
-                And just last month, on{' '}
-                <strong className="font-semibold text-[#9E2F5B]">November 17</strong>, finally
-                becoming officially a couple made this entire year feel complete. Being able to call
-                you officially mine—and celebrating our very first official Christmas together—means
-                more to me than I could ever put into words.
+                I know times over this past year were never always easy. We fought, we disagreed,
+                and we had moments that tested us—but no matter what happened, my heart never
+                stopped wanting to come right back to you. Because even on our hardest days, it has
+                always been you. That is why on{' '}
+                <strong className="font-semibold text-[#9E2F5B]">November 17</strong>, I finally
+                knew it was time to ask you out—and hearing you say <em>yes</em> was the happiest
+                moment of my entire year.
               </p>
 
               <p>
-                Being far apart right now is hard, and honestly, I really, really miss you. Every
-                time I look through our photos in <em>Pics nato</em> and our{' '}
-                <em>Sony Cybershot</em> nights, I catch myself smiling and wishing you were right
-                here next to me. Until the distance disappears and I can finally pull you into the
-                tightest hug, let this gift remind you tonight: you are missed endlessly, you are
-                still the only one I want, and I love you more every single day.
+                Being far apart right now makes me really, really miss you. I miss our late-night
+                walks, your laugh, your smile, and every quiet moment in <em>Pics nato</em> and our{' '}
+                <em>Sony Cybershot</em> frames. Even with miles between us this Christmas, one
+                thing has never changed since last December: I am still entranced by you, I still
+                want you completely, and I cannot wait until I can finally hold you again.
               </p>
             </div>
 
@@ -141,10 +140,10 @@ export function LoveLetter() {
                   >
                     <div className="mt-5 border-t border-[#EFC3D6] pt-5">
                       <p className="font-serif-editorial text-lg italic leading-relaxed text-[#65223E] sm:text-xl">
-                        “P.S. Tonight when midnight hits and Christmas Eve becomes Christmas Day,
-                        even though we’re miles apart, I am counting down the days until I see you
-                        again. One year together, official since November 17, and I still want you
-                        more than anything in this world. I miss you so much, my love.”
+                        “P.S. From that church event last December to late-night walks, through
+                        every disagreement, all the way to your ‘yes’ on November 17—I would choose
+                        every single step all over again just to end up yours. I miss you so much
+                        tonight, my love. Merry our first official Christmas.”
                       </p>
                     </div>
                   </motion.div>
@@ -154,7 +153,7 @@ export function LoveLetter() {
 
             <div className="mt-9 flex flex-col items-end text-right">
               <span className="text-xs tracking-[0.2em] text-[#8E566E] uppercase">
-                Missing you across every mile, always yours
+                Still entranced since last December, missing you always
               </span>
               <span className="font-script-holiday mt-1 text-4xl text-[#B83B6D] sm:text-5xl">
                 Forever &amp; Always Yours

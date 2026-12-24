@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { AmbientSnowPetals, type PetalBurstEvent } from './components/AmbientSnowPetals';
+import { GiftIntro } from './components/GiftIntro';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { LoveLetter } from './components/LoveLetter';
@@ -13,6 +15,7 @@ import type { MemoryPhoto } from './data/memories';
 const FAVORITES_KEY = 'our-pink-christmas-favorites-v1';
 
 export default function App() {
+  const [showGiftIntro, setShowGiftIntro] = useState(true);
   const [snowEnabled, setSnowEnabled] = useState(true);
   const [burstEvent, setBurstEvent] = useState<PetalBurstEvent | null>(null);
   const [activePhoto, setActivePhoto] = useState<MemoryPhoto | null>(null);
@@ -33,6 +36,18 @@ export default function App() {
     }
   }, [favorites]);
 
+  // Lock background scroll cleanly while unwrapping the Christmas present
+  useEffect(() => {
+    if (showGiftIntro) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showGiftIntro]);
+
   const handleToggleFavorite = (id: string) => {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
@@ -43,6 +58,18 @@ export default function App() {
     if (!snowEnabled) setSnowEnabled(true);
     setBurstEvent({ id: Date.now() + Math.random(), count: 36 });
   }, [snowEnabled]);
+
+  const handleIntroBurst = useCallback(
+    (origin?: { x: number; y: number }, count = 34) => {
+      setBurstEvent({
+        id: Date.now() + Math.random(),
+        x: origin?.x,
+        y: origin?.y,
+        count,
+      });
+    },
+    [],
+  );
 
   const handleSwipePetals = useCallback(
     (direction: -1 | 1, origin?: { x: number; y: number }) => {
@@ -57,18 +84,33 @@ export default function App() {
     [],
   );
 
+  const handleReplayGift = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setShowGiftIntro(true);
+  }, []);
+
   return (
     <div className="paper-grain relative min-h-screen">
       <AmbientSnowPetals enabled={snowEnabled} burstEvent={burstEvent} />
+
+      <AnimatePresence>
+        {showGiftIntro && (
+          <GiftIntro
+            onComplete={() => setShowGiftIntro(false)}
+            onBurstPetals={handleIntroBurst}
+          />
+        )}
+      </AnimatePresence>
 
       <Navbar
         snowEnabled={snowEnabled}
         onToggleSnow={() => setSnowEnabled((v) => !v)}
         onShowerPetals={handleShowerPetals}
+        onReplayGift={handleReplayGift}
       />
 
       <main>
-        <Hero onOpenPhoto={setActivePhoto} />
+        <Hero onOpenPhoto={setActivePhoto} revealed={!showGiftIntro} />
         <LoveLetter />
         <ThroughTheYears onOpenPhoto={setActivePhoto} />
         <FlowerConservatory onShowerPetals={handleShowerPetals} />

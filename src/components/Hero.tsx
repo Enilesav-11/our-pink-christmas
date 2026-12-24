@@ -4,12 +4,15 @@ import { MEMORY_BY_ID, type MemoryPhoto } from '../data/memories';
 
 interface HeroProps {
   onOpenPhoto: (photo: MemoryPhoto) => void;
+  revealed: boolean;
 }
 
-export function Hero({ onOpenPhoto }: HeroProps) {
+export function Hero({ onOpenPhoto, revealed }: HeroProps) {
   const centerpiece = MEMORY_BY_ID['s11'];
   const sunsetPeek = MEMORY_BY_ID['p17'];
   const bouquetPeek = MEMORY_BY_ID['p28'];
+
+  const showState = revealed ? 'visible' : 'hidden';
 
   return (
     <section
@@ -27,34 +30,89 @@ export function Hero({ onOpenPhoto }: HeroProps) {
       />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        {/* Left Editorial Greeting */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center lg:col-span-6 lg:text-left"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F0C4D7] bg-white/85 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#2F5143] uppercase shadow-2xs">
+        {/* Left Editorial Greeting — Floating Part-by-Part Stagger */}
+        <div className="text-center lg:col-span-6 lg:text-left">
+          <motion.div
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 26 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="inline-flex items-center gap-2 rounded-full border border-[#F0C4D7] bg-white/85 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#2F5143] uppercase shadow-2xs"
+          >
             <Sparkles className="h-3.5 w-3.5 text-[#C99951]" />
             December 24 &amp; 25 · My Christmas Gift to You
-          </div>
+          </motion.div>
 
-          <p className="font-script-holiday mt-6 text-4xl text-[#C54879] sm:text-5xl">
+          <motion.p
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 26 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="font-script-holiday mt-6 text-4xl text-[#C54879] sm:text-5xl"
+          >
             Merry Christmas Eve &amp; Merry Christmas
-          </p>
+          </motion.p>
 
-          <h1 className="font-serif-editorial mt-2 text-5xl leading-[1.06] font-semibold tracking-tight text-[#4A172C] sm:text-6xl lg:text-[4.15rem]">
+          <motion.h1
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.8, delay: 0.36, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="font-serif-editorial mt-2 text-5xl leading-[1.06] font-semibold tracking-tight text-[#4A172C] sm:text-6xl lg:text-[4.15rem]"
+          >
             Even Miles Apart, My Heart Is{' '}
             <span className="italic font-normal text-[#B83B6D]">Still All Yours</span>
-          </h1>
+          </motion.h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#6E3B50] sm:text-lg lg:mx-0">
-            We may be far apart right now and I miss you more than words can carry—so I wrapped our
-            year together, our official November 17 milestone, pink winter flowers, and our favorite
-            photos into my Christmas gift for you tonight.
-          </p>
+          <motion.p
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 26 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.75, delay: 0.5, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#6E3B50] sm:text-lg lg:mx-0"
+          >
+            Since the moment I was entranced by you at that church event last December—through
+            late-night walks, hard days we came back from, and your “yes” on November 17—I still
+            want you, and I really miss you tonight.
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+          <motion.div
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 24 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, delay: 0.64, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
+          >
             <a
               href="#letter"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B53668] to-[#D45586] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-[0_14px_34px_rgba(181,54,104,0.34)] transition hover:scale-[1.02] hover:brightness-105"
@@ -69,20 +127,32 @@ export function Hero({ onOpenPhoto }: HeroProps) {
               <Camera className="h-3.5 w-3.5 text-[#B53668]" />
               Swipe Our Photos
             </a>
-          </div>
+          </motion.div>
 
           {/* Subtle Keepsake Metadata Strip */}
-          <div className="mx-auto mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-[#F2CEDD] pt-5 lg:mx-0">
+          <motion.div
+            initial="hidden"
+            animate={showState}
+            variants={{
+              hidden: { opacity: 0, y: 22 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, delay: 0.78, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+            className="mx-auto mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-[#F2CEDD] pt-5 lg:mx-0"
+          >
             <div>
-              <p className="font-serif-editorial text-2xl font-semibold text-[#9E2F5B]">1 Year</p>
+              <p className="font-serif-editorial text-2xl font-semibold text-[#9E2F5B]">Last Dec</p>
               <p className="mt-0.5 text-[11px] tracking-[0.12em] text-[#784258] uppercase">
-                Together With You
+                First Saw You
               </p>
             </div>
             <div>
               <p className="font-serif-editorial text-2xl font-semibold text-[#2F5143]">Nov 17</p>
               <p className="mt-0.5 text-[11px] tracking-[0.12em] text-[#784258] uppercase">
-                Officially Ours
+                You Said Yes
               </p>
             </div>
             <div>
@@ -91,18 +161,30 @@ export function Hero({ onOpenPhoto }: HeroProps) {
                 Memories I Miss
               </p>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Right Floral Wreath + Centerpiece Couple Portrait */}
+        {/* Right Floral Wreath + Centerpiece Couple Portrait — Floating Gently */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          initial="hidden"
+          animate={showState}
+          variants={{
+            hidden: { opacity: 0, scale: 0.9, y: 30 },
+            visible: {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              transition: { duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] },
+            },
+          }}
           className="relative mx-auto flex w-full max-w-[490px] items-center justify-center lg:col-span-6"
         >
           {/* Main Wreath Container */}
-          <div className="relative aspect-square w-full">
+          <motion.div
+            animate={revealed ? { y: [0, -7, 0] } : undefined}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative aspect-square w-full"
+          >
             {/* Watercolor Botanical Pink Christmas Wreath with true alpha transparency */}
             <img
               src="/flowers/wreath.webp"
@@ -132,9 +214,18 @@ export function Hero({ onOpenPhoto }: HeroProps) {
               <motion.button
                 type="button"
                 onClick={() => onOpenPhoto(sunsetPeek)}
-                initial={{ opacity: 0, x: -16, rotate: -8 }}
-                animate={{ opacity: 1, x: 0, rotate: -7 }}
-                transition={{ duration: 0.8, delay: 0.35 }}
+                initial="hidden"
+                animate={showState}
+                variants={{
+                  hidden: { opacity: 0, x: -24, y: 20, rotate: -12 },
+                  visible: {
+                    opacity: 1,
+                    x: 0,
+                    y: 0,
+                    rotate: -7,
+                    transition: { duration: 0.85, delay: 0.65, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
                 whileHover={{ scale: 1.06, rotate: -3 }}
                 className="absolute bottom-3 -left-2 z-30 hidden w-32 rounded-xl border border-[#F3D1DF] bg-white p-1.5 pb-3.5 shadow-[0_16px_38px_rgba(74,23,44,0.18)] sm:block cursor-pointer"
               >
@@ -156,9 +247,18 @@ export function Hero({ onOpenPhoto }: HeroProps) {
               <motion.button
                 type="button"
                 onClick={() => onOpenPhoto(bouquetPeek)}
-                initial={{ opacity: 0, x: 16, rotate: 8 }}
-                animate={{ opacity: 1, x: 0, rotate: 6 }}
-                transition={{ duration: 0.8, delay: 0.45 }}
+                initial="hidden"
+                animate={showState}
+                variants={{
+                  hidden: { opacity: 0, x: 24, y: -18, rotate: 12 },
+                  visible: {
+                    opacity: 1,
+                    x: 0,
+                    y: 0,
+                    rotate: 6,
+                    transition: { duration: 0.85, delay: 0.8, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
                 whileHover={{ scale: 1.06, rotate: 2 }}
                 className="absolute top-3 -right-1 z-30 hidden w-28 rounded-xl border border-[#F3D1DF] bg-white p-1.5 pb-3.5 shadow-[0_16px_38px_rgba(74,23,44,0.18)] sm:block cursor-pointer"
               >
@@ -176,11 +276,23 @@ export function Hero({ onOpenPhoto }: HeroProps) {
             )}
 
             {/* Subtle Floral Emblem Chip */}
-            <div className="absolute right-3 bottom-3 z-30 hidden items-center gap-1.5 rounded-full border border-[#F2C9DA] bg-white/94 px-3.5 py-1.5 text-[11px] font-medium text-[#7A2D4E] shadow-md backdrop-blur-xs sm:inline-flex">
+            <motion.div
+              initial="hidden"
+              animate={showState}
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.6, delay: 0.92 },
+                },
+              }}
+              className="absolute right-3 bottom-3 z-30 hidden items-center gap-1.5 rounded-full border border-[#F2C9DA] bg-white/94 px-3.5 py-1.5 text-[11px] font-medium text-[#7A2D4E] shadow-md backdrop-blur-xs sm:inline-flex"
+            >
               <Flower2 className="h-3.5 w-3.5 text-[#C54879]" />
               <span>Tap photo to view</span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </motion.div>
       </div>
 

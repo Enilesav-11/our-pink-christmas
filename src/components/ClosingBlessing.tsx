@@ -7,11 +7,11 @@ interface ClosingBlessingProps {
 }
 
 const CHRISTMAS_WISHES = [
-  'I really miss you tonight—even miles apart, you are still the only person I want beside me every Christmas.',
-  'One unforgettable year together, officially a couple since November 17, and my heart is still completely yours.',
-  'Until I can finally wrap my arms around you again, let this pink garden and every photo here be my Christmas gift to you.',
-  'Every mile between us is temporary, but how deeply I want you and love you is here to stay.',
-  'Merry our very first official Christmas, my love—here is to closing the distance and making a lifetime more memories together.',
+  'Since that church event last December, you have stayed the most beautiful girl I have ever seen—and I still want you just as fiercely tonight.',
+  'I miss our late-night walks and long talks so much right now—counting down every day until we are no longer far apart.',
+  'Even through every fight and hard day, coming back to you was always my heart’s only answer. Thank you for saying yes on November 17.',
+  'Until I can hand you real flowers and hold you close again, let this pink garden and our memories be my Christmas gift to you.',
+  'Merry our very first official Christmas, my love—one unforgettable year down, and a lifetime of Decembers still waiting for us.',
 ];
 
 export function ClosingBlessing({ onShowerPetals }: ClosingBlessingProps) {
