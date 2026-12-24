@@ -36,7 +36,7 @@ export function Hero({ onOpenPhoto }: HeroProps) {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#F0C4D7] bg-white/85 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#2F5143] uppercase shadow-2xs">
             <Sparkles className="h-3.5 w-3.5 text-[#C99951]" />
-            December 24 &amp; 25 · Christmas Eve &amp; Christmas
+            December 24 &amp; 25 · My Christmas Gift to You
           </div>
 
           <p className="font-script-holiday mt-6 text-4xl text-[#C54879] sm:text-5xl">
@@ -44,14 +44,14 @@ export function Hero({ onOpenPhoto }: HeroProps) {
           </p>
 
           <h1 className="font-serif-editorial mt-2 text-5xl leading-[1.06] font-semibold tracking-tight text-[#4A172C] sm:text-6xl lg:text-[4.15rem]">
-            To the Love Who Made{' '}
-            <span className="italic font-normal text-[#B83B6D]">Every Year</span> Feel Like Home
+            Even Miles Apart, My Heart Is{' '}
+            <span className="italic font-normal text-[#B83B6D]">Still All Yours</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#6E3B50] sm:text-lg lg:mx-0">
-            Tonight is wrapped in blush pink, winter pine, and endless gratitude—a quiet corner of
-            the internet filled with our favorite photographs, fresh holiday flowers, and all the
-            reasons I am so thankful you have stayed by my side through the years.
+            We may be far apart right now and I miss you more than words can carry—so I wrapped our
+            year together, our official November 17 milestone, pink winter flowers, and our favorite
+            photos into my Christmas gift for you tonight.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
@@ -74,21 +74,21 @@ export function Hero({ onOpenPhoto }: HeroProps) {
           {/* Subtle Keepsake Metadata Strip */}
           <div className="mx-auto mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-[#F2CEDD] pt-5 lg:mx-0">
             <div>
-              <p className="font-serif-editorial text-2xl font-semibold text-[#9E2F5B]">36</p>
+              <p className="font-serif-editorial text-2xl font-semibold text-[#9E2F5B]">1 Year</p>
               <p className="mt-0.5 text-[11px] tracking-[0.12em] text-[#784258] uppercase">
-                Curated Frames
+                Together With You
               </p>
             </div>
             <div>
-              <p className="font-serif-editorial text-2xl font-semibold text-[#2F5143]">6 Blooms</p>
+              <p className="font-serif-editorial text-2xl font-semibold text-[#2F5143]">Nov 17</p>
               <p className="mt-0.5 text-[11px] tracking-[0.12em] text-[#784258] uppercase">
-                Pink Bouquet
+                Officially Ours
               </p>
             </div>
             <div>
-              <p className="font-serif-editorial text-2xl font-semibold text-[#9F6F28]">2 Albums</p>
+              <p className="font-serif-editorial text-2xl font-semibold text-[#9F6F28]">36 Frames</p>
               <p className="mt-0.5 text-[11px] tracking-[0.12em] text-[#784258] uppercase">
-                Phone &amp; Cybershot
+                Memories I Miss
               </p>
             </div>
           </div>

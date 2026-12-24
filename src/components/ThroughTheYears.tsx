@@ -20,11 +20,11 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     number: '01',
-    tag: 'Quiet Nights & Simple Joy',
-    title: 'Thank You for Making Ordinary Days Extraordinary',
+    tag: 'One Year of Simple Magic',
+    title: 'A Whole Year of Moments I Still Replay Every Day',
     appreciation:
-      'More than any grand occasion, I treasure our quiet nights—sharing meals in front of a screen, wearing matching little bracelets, slow morning mugs, and late-night rides home where we barely need to say a word to feel completely understood.',
-    quote: 'Home stopped being a place on a map the day I realized it was sitting beside you.',
+      'Over this past year together, it has always been the quiet moments that won my whole heart—cozy nights side by side, matching beaded bracelets, slow mornings, and simple meals where just being near you was enough. Every month of this year only made me sure that you are the one I want.',
+    quote: 'One year with you taught me that home isn’t a place—it’s wherever you are.',
     primaryId: 'p20',
     secondaryId: 'p10',
     flowerAccent: '/flowers/peony.webp',
@@ -32,32 +32,32 @@ const CHAPTERS: Chapter[] = [
   {
     number: '02',
     tag: 'Sunsets & Little Escapes',
-    title: 'Thank You for Every Adventure & Laughter by the Shore',
+    title: 'Memories I Hold Close Whenever I Miss You',
     appreciation:
-      'From sunny road trips and sea-breeze laughs to pink-gold twilight by the water, every place becomes infinitely more vivid when I get to see it alongside you. Thank you for always saying yes to making memories worth keeping.',
-    quote: 'Every sunset turns prettier when I get to watch it reflected in your smile.',
+      'From sunny beach days and salty breeze laughs to catching a sweet kiss under a pink-gold twilight sky, you made this year brighter than I ever imagined. Whenever the distance feels heavy right now, I come back to these frames and remember how effortless happiness feels with you.',
+    quote: 'Every sunset feels quieter without you beside me—I miss your laugh more every day.',
     primaryId: 'p17',
     secondaryId: 'p12',
     flowerAccent: '/flowers/garden-rose.webp',
   },
   {
     number: '03',
-    tag: 'Flowers, Dates & Staying Through Everything',
-    title: 'Thank You for Choosing Us Through Every Season',
+    tag: 'November 17 · Officially Ours',
+    title: 'The Day We Officially Became Us',
     appreciation:
-      'Loving you through the years has taught me what patience, kindness, and steady devotion truly look like. Through blooming Valentine flower walls, glowing lantern dinners, and the growing pains in between, thank you for never letting go of my hand.',
-    quote: 'If I could hand you fresh pink roses for every reason I adore you, we would run out of room.',
+      'After everything we shared across this year—pink blooms, lantern hugs, and choosing each other again and again—just last month on November 17 we officially became a couple. It is my favorite date on the whole calendar, the moment everything my heart hoped for finally became officially ours.',
+    quote: 'November 17 made us official, and I still want you more with every passing day.',
     primaryId: 'p28',
     secondaryId: 'p29',
     flowerAccent: '/flowers/camellia.webp',
   },
   {
     number: '04',
-    tag: 'December 24 & 25 · Christmas Eve & Day',
-    title: 'This Christmas Eve, and Every December Still Ahead',
+    tag: 'Far Apart Tonight · First Official Christmas',
+    title: 'Miles Apart This Christmas, Yet Closer Than Ever',
     appreciation:
-      'Seeing us in festive red under the nostalgic flash of the Sony Cybershot, standing beside sparkling Christmas trees, fills me with so much gratitude. Thank you for being my favorite gift every single year—not just under the tree, but in every chapter of my life.',
-    quote: 'Merry Christmas Eve & Merry Christmas, my love. Here is to forever more Decembers together.',
+      'Being far apart for our first official Christmas Eve hurts because all I want is to spend December wrapped up right next to you, just like our warm Sony Cybershot nights in red. So until I can hold you again, this website is my Christmas gift to you—proof that no distance can ever change how deeply I miss you and still want you.',
+    quote: 'Merry Christmas Eve & Merry Christmas, my love. Even far apart, my heart stays right beside you.',
     primaryId: 's11',
     secondaryId: 's18',
     flowerAccent: '/flowers/amaryllis.webp',
@@ -76,14 +76,14 @@ export function ThroughTheYears({ onOpenPhoto }: ThroughTheYearsProps) {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="text-xs font-semibold tracking-[0.26em] text-[#2F5143] uppercase">
-            Grateful for Every Chapter
+            One Year Together · Official Since November 17
           </p>
           <h2 className="font-serif-editorial mt-3 text-4xl font-medium tracking-tight text-[#4A172C] sm:text-5xl">
-            Appreciating You Through the Years
+            Our Year Together &amp; How Much I Miss You
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#7B465C] sm:text-base">
-            Four little chapters of gratitude for the person who has stood with me, laughed with me,
-            and filled our camera rolls with so much warmth.
+            Four chapters from our unforgettable year together—leading up to November 17, and right
+            into this Christmas gift I made for you while we’re apart.
           </p>
         </motion.div>
 

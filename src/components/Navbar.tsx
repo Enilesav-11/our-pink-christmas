@@ -75,7 +75,7 @@ export function Navbar({ snowEnabled, onToggleSnow, onShowerPetals }: NavbarProp
             Love Letter
           </a>
           <a href="#years" className="whitespace-nowrap transition-colors hover:text-[#C54879]">
-            Through the Years
+            Our Year
           </a>
           <a href="#flowers" className="whitespace-nowrap transition-colors hover:text-[#C54879]">
             Flower Garden

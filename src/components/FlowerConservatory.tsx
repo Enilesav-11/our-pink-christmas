@@ -48,9 +48,9 @@ export function FlowerConservatory({ onShowerPetals }: FlowerConservatoryProps) 
             A Christmas Array of Flowers for You
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#7B465C] sm:text-base">
-            Because you deserve fresh blooms in every season—even in the middle of December. Tap any
-            flower to read the love note tucked inside its petals, or gather your own Christmas
-            bouquet below.
+            Since I can’t hand you a fresh bouquet in person right now, I gathered a pink winter
+            garden just for you. Tap any bloom to read how much I miss you, or tie your own
+            Christmas bouquet below.
           </p>
         </motion.div>
 
@@ -168,7 +168,7 @@ export function FlowerConservatory({ onShowerPetals }: FlowerConservatoryProps) 
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#7B465C] sm:text-sm">
                 {selectedFlowers.length > 0
-                  ? 'Every bloom you gathered carries a wish for our Christmas Eve and all the years still ahead of us.'
+                  ? 'Every bloom you gathered is wrapped across the distance—carrying how much I miss you and still want you this Christmas.'
                   : 'Tap “Add Stem” on any flower card to gather a custom holiday arrangement.'}
               </p>
             </div>

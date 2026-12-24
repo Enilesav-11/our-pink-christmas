@@ -65,8 +65,9 @@ export function MemoryGallery({
             Our Cherished Photo Archive
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#7B465C] sm:text-base">
-            Curated frames from both of our Google Drive folders—swipe through them like keepsake
-            prints in a rose-petal breeze, or switch to the full gallery wall anytime.
+            Whenever missing you feels heavy, I come back to our year in <em>Pics nato</em> and{' '}
+            <em>1 Sony Cybershot</em> just to see your smile again. Swipe through our memories in a
+            swirl of pink petals, or switch to the full gallery wall anytime.
           </p>
         </motion.div>
 
