@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-blush-50: #fff7fa;
+  --color-blush-100: #fdeff4;
+  --color-blush-200: #fbdce8;
+  --color-blush-300: #f6bdd3;
+  --color-blush-400: #ec92b5;
+  --color-blush-500: #df6996;
+  --color-blush-600: #c54879;
+  --color-blush-700: #9e2f5b;
+  --color-blush-800: #6f2040;
+  --color-blush-900: #4a172c;
+
+  --color-pine-600: #3d6453;
+  --color-pine-700: #2f5143;
+  --color-pine-800: #223c31;
+
+  --color-gold-400: #dfc084;
+  --color-gold-500: #c99951;
+  --color-gold-600: #a67834;
+}
+
+@layer base {
+  html {
+    background-color: #fff7fa;
+    color: #4a172c;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 85% 55% at 15% 0%, rgba(251, 214, 230, 0.55), transparent 62%),
+      radial-gradient(ellipse 75% 50% at 88% 8%, rgba(253, 232, 241, 0.7), transparent 58%),
+      radial-gradient(ellipse 70% 45% at 50% 100%, rgba(247, 211, 227, 0.45), transparent 65%),
+      #fff7fa;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-script-holiday {
+  font-family: var(--font-script);
+}
+
+/* Soft paper grain texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(158, 47, 91, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle shimmer for gold Christmas accents */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+/* Watercolor artwork helper (assets now use native alpha transparency) */
+.watercolor-blend {
+  filter: drop-shadow(0 8px 18px rgba(158, 47, 91, 0.08));
+}
+
+/* Custom thin romantic scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #fff7fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #f0b8ce;
+  border-radius: 999px;
+  border: 2px solid #fff7fa;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #df6996;
+}
